@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/literata/opsz-italic.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * CoWrite design tokens.
+ * Cool graphite workspace ("desk") around a white sheet of paper,
+ * one teal-ink accent, and highlighter yellow for comments.
+ */
+:root {
+  --desk: #edf0f2;
+  --surface: #ffffff;
+  --paper: #ffffff;
+  --raised: #f5f7f8;
+  --line: #dde2e7;
+  --line-strong: #c3cbd3;
+  --ink: #18202b;
+  --ink-2: #4a5462;
+  --ink-3: #78828f;
+  --accent: #0b6b69;
+  --accent-hover: #08504f;
+  --accent-soft: #e2f0ef;
+  --accent-on: #ffffff;
+  --highlight: #fbe7a1;
+  --highlight-strong: #f2c53d;
+  --danger: #b8322a;
+  --danger-soft: #fbeae8;
+  --warn: #9a5b00;
+  --warn-soft: #fff3da;
+  --shadow-paper: 0 1px 2px rgb(24 32 43 / 0.06), 0 8px 24px -12px rgb(24 32 43 / 0.12);
+  --shadow-pop: 0 12px 32px -8px rgb(24 32 43 / 0.22), 0 2px 6px rgb(24 32 43 / 0.08);
+  /* Text and highlight colours writers can pick (stored in docs as these variables) */
+  --tc-gray: #6b7280; --tc-brown: #8a5a3c; --tc-red: #c2362f; --tc-orange: #c25a0a; --tc-green: #2f7d3b;
+  --tc-teal: #0b6b69; --tc-blue: #1f5fbf; --tc-purple: #7343b5; --tc-pink: #b8326f;
+  --hl-yellow: #fde68a; --hl-green: #bbf7d0; --hl-blue: #bfdbfe; --hl-purple: #ddd6fe;
+  --hl-pink: #fbcfe8; --hl-orange: #fed7aa; --hl-gray: #e5e7eb;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --desk: #0e1318;
+  --surface: #141a21;
+  --paper: #192028;
+  --raised: #1e262f;
+  --line: #29323c;
+  --line-strong: #3a4551;
+  --ink: #e6ebf0;
+  --ink-2: #aab4bf;
+  --ink-3: #7c8693;
+  --accent: #46bab2;
+  --accent-hover: #6acdc6;
+  --accent-soft: #143331;
+  --accent-on: #04201f;
+  --highlight: rgb(242 197 61 / 0.28);
+  --highlight-strong: #f2c53d;
+  --danger: #f07a70;
+  --danger-soft: #3a1f1d;
+  --warn: #f0b54a;
+  --warn-soft: #33291a;
+  --shadow-paper: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  --tc-gray: #9aa3ae; --tc-brown: #c49a7c; --tc-red: #f2847a; --tc-orange: #f5a35c; --tc-green: #7cc98a;
+  --tc-teal: #46bab2; --tc-blue: #7aa7f0; --tc-purple: #b596ec; --tc-pink: #f08cb9;
+  --hl-yellow: rgb(242 197 61 / 0.32); --hl-green: rgb(74 222 128 / 0.25); --hl-blue: rgb(96 165 250 / 0.28);
+  --hl-purple: rgb(167 139 250 / 0.3); --hl-pink: rgb(244 114 182 / 0.28); --hl-orange: rgb(251 146 60 / 0.28);
+  --hl-gray: rgb(156 163 175 / 0.28);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Literata Variable", "Iowan Old Style", Georgia, serif;
+  --color-desk: var(--desk);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-on: var(--accent-on);
+  --color-highlight: var(--highlight);
+  --color-highlight-strong: var(--highlight-strong);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --shadow-paper: var(--shadow-paper);
+  --shadow-pop: var(--shadow-pop);
+}
+
+/* Base styles live in the base layer so Tailwind utilities can override them. */
+@layer base {
+  html {
+    background: var(--desk);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  /* One focus style everywhere, only for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Tooltips: <span data-tip="Bold  ⌘B"> ---------- */
+[data-tip] {
+  position: relative;
+}
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% -2px;
+  white-space: pre;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+  font: 500 12px/1.4 var(--font-sans);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease, translate 120ms ease;
+  transition-delay: 0ms;
+  z-index: 60;
+}
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 350ms;
+}
+/* Hover tooltips only where there is a real pointer (not stuck on phones after a tap). */
+@media (hover: hover) {
+  [data-tip]:hover::after {
+    opacity: 1;
+    translate: -50% 0;
+    transition-delay: 350ms;
+  }
+}
+[data-tip-side="left"]::after {
+  left: auto;
+  right: 0;
+  translate: 0 -2px;
+}
+[data-tip-side="left"]:focus-visible::after {
+  translate: 0 0;
+}
+@media (hover: hover) {
+  [data-tip-side="left"]:hover::after {
+    translate: 0 0;
+  }
+}
+
+/* ---------- Loading skeletons ---------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--raised) 0%, var(--line) 50%, var(--raised) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* ---------- The document ---------- */
+.doc-title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 60;
+}
+
+.cowrite-editor {
+  min-height: 55vh;
+  outline: none;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink);
+  font-variation-settings: "opsz" 14;
+  word-wrap: break-word;
+}
+.cowrite-editor > * + * { margin-top: 0.85em; }
+.cowrite-editor > :first-child { margin-top: 0; }
+.cowrite-editor h1,
+.cowrite-editor h2,
+.cowrite-editor h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 36;
+}
+.cowrite-editor h1 { font-size: 1.85rem; line-height: 1.25; margin-top: 1.6em; }
+.cowrite-editor h2 { font-size: 1.45rem; line-height: 1.3; margin-top: 1.4em; }
+.cowrite-editor h3 { font-size: 1.2rem; line-height: 1.4; margin-top: 1.2em; }
+.cowrite-editor h1 + *, .cowrite-editor h2 + *, .cowrite-editor h3 + * { margin-top: 0.45em; }
+.cowrite-editor ul { list-style: disc; padding-left: 1.4em; }
+.cowrite-editor ol { list-style: decimal; padding-left: 1.4em; }
+.cowrite-editor li + li { margin-top: 0.25em; }
+.cowrite-editor li > p { margin: 0; }
+.cowrite-editor li::marker { color: var(--ink-3); }
+.cowrite-editor blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1em;
+  color: var(--ink-2);
+  font-style: italic;
+}
+.cowrite-editor code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.08em 0.32em;
+}
+.cowrite-editor pre {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.cowrite-editor pre code { background: none; border: 0; padding: 0; font-size: 0.85rem; }
+.cowrite-editor hr { border: none; border-top: 1px solid var(--line-strong); margin: 2em 0; }
+.cowrite-editor a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.cowrite-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--ink-3);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.cowrite-editor--preview { min-height: 0; font-size: 1rem; }
+.cowrite-editor u { text-underline-offset: 3px; }
+.cowrite-editor sup, .cowrite-editor sub { font-size: 0.72em; line-height: 0; }
+.cowrite-editor mark { background: var(--hl-yellow); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+/* Checklists */
+.cowrite-editor ul[data-type="taskList"] { list-style: none; padding-left: 0.15em; }
+.cowrite-editor ul[data-type="taskList"] li { display: flex; align-items: flex-start; gap: 0.6em; }
+.cowrite-editor ul[data-type="taskList"] li > label { flex: none; margin-top: 0.3em; user-select: none; }
+.cowrite-editor ul[data-type="taskList"] li > div { flex: 1; min-width: 0; }
+.cowrite-editor ul[data-type="taskList"] input[type="checkbox"] {
+  width: 1.05em; height: 1.05em; accent-color: var(--accent); cursor: pointer;
+}
+.cowrite-editor ul[data-type="taskList"] li[data-checked="true"] > div { color: var(--ink-3); text-decoration: line-through; }
+.cowrite-editor ul[data-type="taskList"] ul[data-type="taskList"] { margin-top: 0.25em; }
+
+/* Tables */
+.cowrite-editor .tableWrapper { overflow-x: auto; margin: 1.2em 0; }
+.cowrite-editor table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 0.95em; }
+.cowrite-editor td, .cowrite-editor th {
+  position: relative; min-width: 4em; border: 1px solid var(--line-strong);
+  padding: 0.4em 0.65em; vertical-align: top; box-sizing: border-box;
+}
+.cowrite-editor th { background: var(--raised); font-weight: 600; text-align: left; }
+.cowrite-editor td > *, .cowrite-editor th > * { margin: 0; }
+.cowrite-editor td > * + *, .cowrite-editor th > * + * { margin-top: 0.5em; }
+.cowrite-editor .selectedCell::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.cowrite-editor .column-resize-handle {
+  position: absolute; right: -2px; top: 0; bottom: -2px; width: 4px; background: var(--accent); pointer-events: none;
+}
+.cowrite-editor.resize-cursor { cursor: col-resize; }
+
+/* Images */
+.cowrite-editor img { display: block; max-width: 100%; height: auto; margin: 1.2em auto; border-radius: 6px; }
+.cowrite-editor img.ProseMirror-selectednode { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Find and replace */
+.search-match { background: color-mix(in srgb, var(--highlight-strong) 45%, transparent); border-radius: 2px; }
+.search-match--current { background: var(--highlight-strong); color: #1d1600; }
+
+/* Paragraph alignment survives print and exports */
+.cowrite-editor [style*="text-align: justify"] { hyphens: auto; }
+
+/* Commented text: highlighter yellow. Resolved threads are cleared by a style tag in DocumentPage. */
+.comment-mark {
+  background: var(--highlight);
+  border-bottom: 2px solid var(--highlight-strong);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+/* ---------- Other people's cursors: a coloured line with a name tab ---------- */
+.collaboration-carets__caret {
+  position: relative;
+  margin-left: -1px;
+  margin-right: -1px;
+  border-left: 2px solid;
+  word-break: normal;
+  pointer-events: none;
+}
+.collaboration-carets__label {
+  position: absolute;
+  top: -1.45em;
+  left: -2px;
+  padding: 1px 6px;
+  border-radius: 5px 5px 5px 0;
+  color: #fff;
+  font: 600 11px/1.5 var(--font-sans);
+  white-space: nowrap;
+  user-select: none;
+}
+.collaboration-carets__selection { opacity: 0.25; }
+
+/* ---------- Auth page: the live-writing illustration ---------- */
+.demo-caret { animation: demo-blink 1s step-end infinite; }
+@keyframes demo-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Print / Save as PDF: just the document ---------- */
+@media print {
+  :root { --paper: #fff; --ink: #000; --desk: #fff; }
+  [data-print-hide], .collaboration-carets__caret, .collaboration-carets__label { display: none !important; }
+  html, body, #root, .h-dvh { height: auto !important; overflow: visible !important; background: #fff !important; }
+  .comment-mark { background: none !important; border-bottom: none !important; }
+  .search-match, .search-match--current { background: none !important; color: inherit !important; }
+  .cowrite-editor td, .cowrite-editor th { border-color: #999 !important; }
+  .cowrite-editor { min-height: 0; }
+}
