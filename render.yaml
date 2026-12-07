@@ -1,0 +1,26 @@
+# Render Blueprint: creates the CoWrite API + WebSocket server on the free plan.
+# Render dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: cowrite-server
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install -g pnpm@10 && pnpm install --frozen-lockfile && pnpm --filter @cowrite/server build
+    startCommand: pnpm --filter @cowrite/server start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      # Paste these two in the dashboard (they are not stored in git):
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
