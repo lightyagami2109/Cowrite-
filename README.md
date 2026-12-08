@@ -135,13 +135,16 @@ pnpm test:e2e
 - Saves never run out of order, failed saves are retried with backoff, and a document with unsaved changes is never dropped from memory. Shutdown closes sockets first, then saves everything.
 - Share-link tokens and WebSocket tokens are redacted from server logs. API responses are `no-store`.
 
-Known limits (planned for Phase 9): comment author names are written by the editor's browser, so an editor could fake one; the WebSocket access token travels in the URL (short-lived, redacted from our logs, but a proxy could log it); a single server process holds open documents, so it does not scale across machines yet.
+Known issues:
 
-## Roadmap
+- Comment author names come from the browser, so an editor could fake one
+- The WebSocket token is passed in the URL (short-lived and kept out of my logs, but a proxy could still log it)
+- Runs on a single server for now, so it doesn't scale across machines yet
 
-- [x] Phase 1–4: Monorepo, Tiptap editor, Yjs sync, own WebSocket server
-- [x] Phase 5: PostgreSQL (Neon) + Drizzle, migrations
-- [x] Phase 6: Auth (JWT + refresh tokens), roles, share links
-- [x] Phase 7: Presence, offline editing, version history, comments, export
-- [x] Phase 8: Deployment setup (Render + Vercel + Neon) and demo plan
-- [ ] Phase 9: Redis pub/sub across servers, load balancer, Docker, CI, load tests, Go server
+## Todo
+
+- [ ] Deploy it (Render + Vercel + Neon)
+- [ ] Redis pub/sub so it can run on more than one server
+- [ ] Docker + GitHub Actions CI
+- [ ] Load testing
+- [ ] Rewrite the WebSocket server in Go and compare it with Node
